@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Players</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h2>Player Rankings</h2>
+
+<a href="/addPlayer">Add New Player</a>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Kills</th>
+        <th>Deaths</th>
+        <th>Matches</th>
+        <th>Points</th>
+        <th>Rank</th>
+    </tr>
+
+    <tr th:each="p : ${players}"
+        th:classappend="${p.points < 100 ? 'bronze' :
+                         p.points < 300 ? 'silver' :
+                         p.points < 600 ? 'gold' :
+                         p.points < 1000 ? 'platinum' :
+                         'diamond'}">
+
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.kills}"></td>
+        <td th:text="${p.deaths}"></td>
+        <td th:text="${p.matches}"></td>
+        <td th:text="${p.points}"></td>
+
+        <td th:text="${p.points < 100 ? 'Bronze' :
+                      p.points < 300 ? 'Silver' :
+                      p.points < 600 ? 'Gold' :
+                      p.points < 1000 ? 'Platinum' :
+                      'Diamond'}">
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
